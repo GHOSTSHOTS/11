@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مطالعات نهم — صفحه ۷۰ تا ۷۴ | سازنده: ایلیا خداپناه</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800;900&display=swap');
+
+  :root{
+    --bg:#070b1a;
+    --panel:#0d1428;
+    --panel2:#111a33;
+    --line:rgba(120,160,255,.16);
+    --txt:#e8eeff;
+    --muted:#93a1c9;
+    --cyan:#22d3ee;
+    --blue:#3b82f6;
+    --violet:#8b5cf6;
+    --pink:#f472b6;
+    --gold:#fbbf24;
+    --green:#34d399;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+
+  body{
+    font-family:'Vazirmatn',Tahoma,sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(59,130,246,.25), transparent 60%),
+      radial-gradient(800px 500px at 10% 10%, rgba(139,92,246,.22), transparent 60%),
+      radial-gradient(700px 600px at 50% 110%, rgba(34,211,238,.18), transparent 60%),
+      var(--bg);
+    color:var(--txt);
+    min-height:100vh;
+    padding:26px 14px 90px;
+    line-height:2;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;top:0;left:0;right:0;height:3px;z-index:99;
+    background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet),var(--pink),var(--gold),var(--cyan));
+    background-size:300% 100%;
+    animation:slide 6s linear infinite;
+    box-shadow:0 0 22px rgba(59,130,246,.7);
+  }
+  @keyframes slide{to{background-position:300% 0}}
+
+  .wrap{max-width:1050px;margin:0 auto}
+
+  /* ===== هدر ===== */
+  header{
+    position:relative;
+    text-align:center;
+    padding:44px 22px 38px;
+    border-radius:30px;
+    background:
+      linear-gradient(160deg, rgba(34,211,238,.12), rgba(139,92,246,.10) 45%, rgba(244,114,182,.10));
+    border:1px solid var(--line);
+    box-shadow:
+      0 30px 80px rgba(0,0,0,.65),
+      inset 0 1px 0 rgba(255,255,255,.07);
+    overflow:hidden;
+    margin-bottom:24px;
+  }
+  header::before{
+    content:"";
+    position:absolute;inset:-40%;
+    background:conic-gradient(from 0deg, transparent, rgba(34,211,238,.16), transparent 30%, rgba(139,92,246,.16), transparent 60%, rgba(244,114,182,.14), transparent);
+    animation:spin 14s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  header .kicker{
+    position:relative;
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.8rem;font-weight:700;letter-spacing:1px;
+    color:var(--cyan);
+    padding:6px 18px;border-radius:999px;
+    background:rgba(34,211,238,.08);
+    border:1px solid rgba(34,211,238,.35);
+    margin-bottom:16px;
+  }
+  header h1{
+    position:relative;
+    font-size:clamp(1.6rem,4.6vw,2.7rem);
+    font-weight:900;
+    line-height:1.4;
+    background:linear-gradient(90deg,#fff,var(--cyan),var(--violet),var(--pink),#fff);
+    background-size:250% 100%;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shine 7s linear infinite;
+    margin-bottom:12px;
+  }
+  @keyframes shine{to{background-position:250% 0}}
+
+  header p{
+    position:relative;
+    color:var(--muted);
+    font-size:.95rem;
+  }
+
+  .creator{
+    position:relative;
+    display:inline-flex;align-items:center;gap:10px;
+    margin-top:22px;
+    padding:10px 26px;
+    border-radius:16px;
+    background:linear-gradient(135deg, rgba(251,191,36,.16), rgba(244,114,182,.14));
+    border:1px solid rgba(251,191,36,.45);
+    box-shadow:0 0 28px rgba(251,191,36,.2), inset 0 1px 0 rgba(255,255,255,.1);
+    font-weight:800;
+    font-size:1rem;
+    color:var(--gold);
+  }
+  .creator .avatar{
+    width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--gold),var(--pink));
+    color:#1a1200;font-weight:900;font-size:.85rem;
+    box-shadow:0 0 16px rgba(251,191,36,.6);
+  }
+  .creator span.name{
+    background:linear-gradient(90deg,var(--gold),#fff5cc,var(--pink));
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+
+  /* ===== نوار جستجو ===== */
+  .search-bar{
+    position:sticky;
+    top:14px;
+    z-index:70;
+    margin-bottom:34px;
+    padding:14px 16px;
+    border-radius:20px;
+    background:linear-gradient(180deg, rgba(13,20,40,.92), rgba(17,26,51,.92));
+    border:1px solid var(--line);
+    box-shadow:0 18px 50px rgba(0,0,0,.55), 0 0 28px rgba(34,211,238,.12);
+    backdrop-filter:blur(18px);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .search-bar .search-icon{
+    flex:0 0 auto;
+    width:42px;height:42px;border-radius:14px;
+    display:grid;place-items:center;
+    font-size:1.2rem;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));
+    box-shadow:0 0 18px rgba(34,211,238,.45);
+  }
+  .search-bar input{
+    flex:1;
+    min-width:0;
+    padding:12px 16px;
+    border-radius:14px;
+    border:1px solid rgba(140,170,255,.2);
+    background:rgba(255,255,255,.05);
+    color:var(--txt);
+    font-family:inherit;
+    font-size:1rem;
+    outline:none;
+    transition:border-color .25s, box-shadow .25s, background .25s;
+  }
+  .search-bar input::placeholder{color:var(--muted)}
+  .search-bar input:focus{
+    border-color:var(--cyan);
+    background:rgba(34,211,238,.07);
+    box-shadow:0 0 0 4px rgba(34,211,238,.14), 0 0 24px rgba(34,211,238,.25);
+  }
+  .search-bar .clear-btn{
+    flex:0 0 auto;
+    width:42px;height:42px;border-radius:14px;
+    border:1px solid rgba(244,114,182,.4);
+    background:rgba(244,114,182,.12);
+    color:var(--pink);
+    font-size:1.1rem;font-weight:900;
+    cursor:pointer;
+    display:none;
+    place-items:center;
+    transition:transform .2s, background .2s;
+  }
+  .search-bar .clear-btn:hover{transform:scale(1.08);background:rgba(244,114,182,.22)}
+
+  .search-status{
+    text-align:center;
+    margin:-20px 0 30px;
+    font-size:.85rem;
+    color:var(--muted);
+    min-height:22px;
+  }
+  .search-status b{color:var(--cyan)}
+
+  /* ===== بخش‌ها ===== */
+  section{
+    margin-bottom:40px;
+    border-radius:26px;
+    background:linear-gradient(180deg, var(--panel), var(--panel2));
+    border:1px solid var(--line);
+    box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05);
+    overflow:hidden;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s;
+  }
+  section:hover{
+    transform:translateY(-5px);
+    box-shadow:0 34px 90px rgba(0,0,0,.7), 0 0 40px rgba(59,130,246,.18);
+  }
+  section.hidden{display:none}
+
+  .sec-head{
+    display:flex;align-items:center;gap:14px;
+    padding:20px 24px;
+    background:linear-gradient(90deg, rgba(34,211,238,.14), rgba(139,92,246,.10) 55%, transparent);
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .sec-head::after{
+    content:"";
+    position:absolute;bottom:0;right:0;left:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),transparent);
+    opacity:.6;
+  }
+  .sec-head .icon{
+    width:48px;height:48px;flex:0 0 48px;
+    border-radius:16px;
+    display:grid;place-items:center;
+    font-size:1.5rem;
+    background:linear-gradient(135deg,var(--cyan),var(--blue) 50%,var(--violet));
+    box-shadow:0 0 24px rgba(59,130,246,.5), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .sec-head h2{
+    font-size:clamp(1.05rem,2.6vw,1.35rem);
+    font-weight:800;
+    color:#fff;
+  }
+  .sec-head small{
+    display:block;color:var(--muted);font-size:.75rem;font-weight:500;margin-top:2px;
+  }
+
+  .sec-body{padding:22px 24px}
+
+  /* ===== کارت سوال ===== */
+  .qa{
+    position:relative;
+    padding:18px 20px;
+    border-radius:18px;
+    background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+    border:1px solid rgba(140,170,255,.12);
+    margin-bottom:14px;
+    transition:all .3s cubic-bezier(.2,.8,.2,1);
+    overflow:hidden;
+  }
+  .qa::before{
+    content:"";
+    position:absolute;top:0;right:0;width:4px;height:100%;
+    background:linear-gradient(180deg,var(--cyan),var(--violet));
+    opacity:0;
+    transition:opacity .3s;
+  }
+  .qa:last-child{margin-bottom:0}
+  .qa:hover{
+    background:linear-gradient(180deg, rgba(34,211,238,.09), rgba(139,92,246,.05));
+    border-color:rgba(34,211,238,.4);
+    transform:translateX(-6px);
+    box-shadow:0 10px 30px rgba(0,0,0,.4), 0 0 24px rgba(34,211,238,.12);
+  }
+  .qa:hover::before{opacity:1}
+  .qa.hidden{display:none}
+
+  .q{
+    display:flex;gap:12px;align-items:flex-start;
+    font-weight:800;color:#fff;font-size:1rem;
+    margin-bottom:9px;
+  }
+  .q .num{
+    flex:0 0 auto;
+    min-width:32px;height:32px;padding:0 8px;
+    border-radius:11px;
+    display:grid;place-items:center;
+    font-size:.82rem;font-weight:900;
+    background:linear-gradient(135deg,var(--gold),#f59e0b);
+    color:#1a1200;
+    box-shadow:0 0 16px rgba(251,191,36,.45);
+  }
+
+  .a{
+    position:relative;
+    color:var(--muted);
+    font-size:.94rem;
+    padding-right:46px;
+  }
+  .a::before{
+    content:"↳";
+    position:absolute;right:14px;top:1px;
+    color:var(--cyan);font-weight:900;font-size:1.05rem;
+  }
+
+  .fill{
+    display:inline-block;
+    padding:2px 12px;border-radius:9px;
+    background:rgba(34,211,238,.14);
+    border:1px dashed rgba(34,211,238,.55);
+    color:var(--cyan);font-weight:800;
+  }
+
+  .opt-line{display:block;margin-top:4px}
+  .wrong-opt{
+    color:#f87171;opacity:.65;text-decoration:line-through;
+    margin-left:8px;
+  }
+  .correct{
+    display:inline-flex;align-items:center;gap:6px;
+    margin-top:8px;
+    padding:5px 16px;border-radius:999px;
+    background:rgba(52,211,153,.14);
+    border:1px solid rgba(52,211,153,.5);
+    color:var(--green);font-weight:800;font-size:.86rem;
+    box-shadow:0 0 18px rgba(52,211,153,.2);
+  }
+
+  /* هایلایت جستجو */
+  mark{
+    background:linear-gradient(135deg, rgba(251,191,36,.45), rgba(244,114,182,.45));
+    color:#fff;
+    padding:1px 4px;
+    border-radius:6px;
+    box-shadow:0 0 12px rgba(251,191,36,.35);
+  }
+
+  /* حالت خالی */
+  .empty-state{
+    display:none;
+    text-align:center;
+    padding:60px 20px;
+    border-radius:24px;
+    background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+    border:1px dashed rgba(140,170,255,.25);
+    color:var(--muted);
+  }
+  .empty-state .big{font-size:3rem;margin-bottom:12px}
+  .empty-state h3{color:#fff;font-weight:800;margin-bottom:6px}
+  .empty-state.show{display:block}
+
+  /* ===== فوتر ===== */
+  footer{
+    text-align:center;
+    margin-top:50px;
+    padding:26px 20px;
+    border-radius:24px;
+    background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-size:.88rem;
+  }
+  footer .maker{
+    display:inline-flex;align-items:center;gap:10px;
+    margin-top:10px;
+    padding:10px 24px;border-radius:14px;
+    background:linear-gradient(135deg, rgba(251,191,36,.16), rgba(244,114,182,.12));
+    border:1px solid rgba(251,191,36,.4);
+    font-weight:800;color:var(--gold);
+    box-shadow:0 0 24px rgba(251,191,36,.18);
+  }
+  footer .maker span{
+    background:linear-gradient(90deg,var(--gold),#fff5cc,var(--pink));
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+
+  /* ===== دکمه بالا ===== */
+  #top{
+    position:fixed;bottom:24px;left:24px;z-index:80;
+    width:52px;height:52px;border-radius:16px;
+    border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--cyan),var(--blue),var(--violet));
+    color:#fff;font-size:1.25rem;font-weight:900;
+    box-shadow:0 0 26px rgba(59,130,246,.7);
+    display:none;place-items:center;
+    transition:transform .25s, box-shadow .25s;
+  }
+  #top:hover{transform:scale(1.1) translateY(-2px);box-shadow:0 0 36px rgba(34,211,238,.9)}
+
+  @media(max-width:600px){
+    body{padding:18px 10px 80px}
+    .sec-body{padding:15px}
+    .qa{padding:14px}
+    .a{padding-right:36px}
+    .q{font-size:.93rem}
+    .q .num{min-width:28px;height:28px;font-size:.74rem}
+    header{padding:32px 16px 28px}
+    .creator{font-size:.85rem;padding:8px 18px}
+    .search-bar{padding:10px;gap:8px;top:8px}
+    .search-bar input{font-size:.9rem;padding:10px 12px}
+    .search-bar .search-icon,.search-bar .clear-btn{width:38px;height:38px;border-radius:12px;font-size:1rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">✦ مطالعات اجتماعی نهم ✦</div>
+    <h1>صفحه ۷۰ تا ۷۴ — سوالات و پاسخ‌ها</h1>
+    <p>خلاصه‌ی کامل و مرتب بر اساس متن همیار HAMYAR.IN</p>
+    <div class="creator">
+      <span class="avatar">ا</span>
+      سازنده: <span class="name">ایلیا خداپناه</span>
+    </div>
+  </header>
+
+  <!-- نوار جستجو -->
+  <div class="search-bar">
+    <div class="search-icon">🔍</div>
+    <input type="text" id="searchInput" placeholder="جستجو در سوال‌ها و جواب‌ها... (مثلاً: نادرشاه، گلستان، کریم‌خان)" autocomplete="off">
+    <button class="clear-btn" id="clearBtn" title="پاک کردن">✕</button>
+  </div>
+  <div class="search-status" id="searchStatus"></div>
+
+  <div class="empty-state" id="emptyState">
+    <div class="big">🔎</div>
+    <h3>نتیجه‌ای پیدا نشد</h3>
+    <p>عبارت دیگری را امتحان کن یا جستجو را پاک کن.</p>
+  </div>
+
+  <!-- صفحه ۷۰ -->
+  <section>
+    <div class="sec-head">
+      <div class="icon">📖</div>
+      <div>
+        <h2>سقوط صفویه و نادرشاه</h2>
+        <small>صفحه ۷۰ · سوال ۱ تا ۹</small>
+      </div>
+    </div>
+    <div class="sec-body">
+
+      <div class="qa">
+        <div class="q"><span class="num">۱</span> با تسلط افغان‌ها و برکناری و قتل شاه سلطان حسین، ایران گرفتار چه بحران‌هایی شد؟</div>
+        <div class="a">ایران گرفتار تجزیه و تفرقه شد. افغان‌ها توان حکومت بر سراسر ایران را نداشتند؛ در گوشه و کنار کشور افرادی مدعی حکومت شدند. روسیه و عثمانی نیز قسمت‌هایی از شمال و غرب ایران را اشغال کردند.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۲</span> نادرشاه که بود؟</div>
+        <div class="a">سرداری از ایل افشار بود که سلسله افشاریه را پایه‌گذاری کرد.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۳</span> نادرشاه چگونه سلسله افشاریه را پایه‌گذاری کرد؟</div>
+        <div class="a">نخست افغان‌ها را سرکوب و تار و مار کرد، سپس نیروهای روسیه و عثمانی را از ایران بیرون راند و پس از این پیروزی‌ها بر تخت شاهی نشست.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۴</span> مؤسس سلسله افشاریه چه کسی بود؟</div>
+        <div class="a">نادرشاه افشار</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۵</span> نادرشاه چند سال پادشاهی کرد؟</div>
+        <div class="a">۱۲ سال</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۶</span> بیشتر دوران پادشاهی نادرشاه چگونه گذشت؟</div>
+        <div class="a">به نبرد با بیگانگان و فرونشاندن شورش‌های داخلی گذشت.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۷</span> علت لشکرکشی نادرشاه به هندوستان چه بود؟</div>
+        <div class="a">در تعقیب گروهی از افغان‌های شورشی که به هندوستان گریخته بودند، به آن کشور لشکرکشی کرد و تا دهلی پیش رفت و با غنیمت‌های بسیار بازگشت.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۸</span> چرا نادرشاه کوشید ایران را به کشوری یکپارچه و قدرتمند تبدیل کند؟</div>
+        <div class="a">می‌خواست کشور بتواند از استقلال خود در برابر دشمنان دفاع کند. از موقعیت حساس خلیج فارس و اهمیت نیروی دریایی آگاه بود و برای تأسیس نیروی دریایی ایران در خلیج فارس کارهایی انجام داد، اما با مرگ او متوقف شد.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۹</span> چرا نادرشاه در اواخر عمر خود به رفتاری خشونت‌آمیز و بی‌رحمانه روی آورد؟</div>
+        <div class="a">نافرمانی‌ها و شورش‌های پیاپی تأثیر روانی نامطلوبی بر او گذاشت. او که به اطرافیان و سرداران خود بدگمان شده بود، به رفتارهای خشونت‌آمیز و بی‌رحمانه روی آورد.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- صفحه ۷۱ -->
+  <section>
+    <div class="sec-head">
+      <div class="icon">⚔️</div>
+      <div>
+        <h2>قتل نادرشاه و کریم‌خان زند</h2>
+        <small>صفحه ۷۱ · سوال ۱۰ تا ۱۶</small>
+      </div>
+    </div>
+    <div class="sec-body">
+
+      <div class="qa">
+        <div class="q"><span class="num">۱۰</span> نادرشاه چگونه به قتل رسید؟</div>
+        <div class="a">در اواخر حکومت خود به اطرافیان و سردارانش بدگمان شده بود و رفتارهای خشونت‌آمیز و بی‌رحمانه داشت. فرماندهان سپاه که از جان خود می‌ترسیدند، او را به قتل رساندند.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۱۱</span> پس از قتل نادرشاه اوضاع ایران چگونه شد؟</div>
+        <div class="a">ایران بار دیگر به صحنه جنگ حاکمان محلی و سران ایل‌ها تبدیل شد.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۱۲</span> کریم‌خان چگونه به حکومت رسید؟</div>
+        <div class="a">از ایل زندیه، با پیروزی بر دیگر مدعیان حکومت، برای مدتی به درگیری‌ها و نزاع‌های داخلی پایان بخشید. حکومت بخش بزرگی از ایران به جز خراسان را به دست گرفت.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۱۳</span> بنیان‌گذار سلسله زندیه چه کسی بود؟</div>
+        <div class="a">کریم‌خان زند</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۱۴</span> کریم‌خان به جای عنوان شاه چه لقبی و به چه معنایی برگزید؟</div>
+        <div class="a">لقب <span class="fill">وکیل‌الرعایا</span> یعنی <span class="fill">نماینده مردم</span></div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۱۵</span> کریم‌خان زند چگونه حکومت می‌کرد؟</div>
+        <div class="a">به رفاه عمومی مردم توجه می‌کرد و به صلح، آسایش و آرامش آنها اهمیت می‌داد و می‌کوشید از بروز ناامنی و شورش‌های داخلی جلوگیری کند.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۱۶</span> دوران فرمانروایی کریم‌خان زند چند سال طول کشید؟</div>
+        <div class="a"><span class="fill">۳۰</span> سال</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- صفحه ۷۲ -->
+  <section>
+    <div class="sec-head">
+      <div class="icon">🏛️</div>
+      <div>
+        <h2>زندیه، قاجار و آغاز تحولات</h2>
+        <small>صفحه ۷۲ · سوال ۱۷ تا ۲۹</small>
+      </div>
+    </div>
+    <div class="sec-body">
+
+      <div class="qa">
+        <div class="q"><span class="num">۱۷</span> اوضاع اقتصادی و اجتماعی در دوره زندیه چگونه بود؟</div>
+        <div class="a">ثبات و آرامش نسبی در سراسر ایران به وجود آمد و در نتیجه، اوضاع اجتماعی و اقتصادی بهتر شد.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۱۸</span> بناهای مهم دوره زندیه را بنویسید.</div>
+        <div class="a">بازار وکیل، مسجد وکیل، حمام وکیل و ارگ کریم‌خان.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۱۹</span> پایتخت زندیه کدام شهر بود؟</div>
+        <div class="a">شیراز</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۲۰</span> قدرت گرفتن خاندان زند در ایران تقریباً مصادف با تسلط انگلستان به کجا بود؟</div>
+        <div class="a"><span class="fill">هندوستان</span></div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۲۱</span> چرا با تسلط انگلستان بر هندوستان نفوذ تجاری آنها در ایران بیشتر شد؟</div>
+        <div class="a">چون این اتفاق باعث شد انگلیسی‌ها بتوانند بر اقیانوس هند و دریاهای جنوبی ایران دسترسی بیشتری داشته باشند.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۲۲</span> با مرگ کریم‌خان زند اوضاع کشور چگونه شد؟</div>
+        <div class="a">افراد خاندان او برای کسب قدرت با یکدیگر درگیر شدند و بار دیگر مردم نظاره‌گر جنگ داخلی کشور شدند.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۲۳</span> ایل قاجار یکی از ایل‌های چه تبار بودند؟</div>
+        <div class="a"><span class="fill">ترک</span> تبار</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۲۴</span> آغا محمدخان که بود؟</div>
+        <div class="a">پسر یکی از رؤسای ایل ترک‌تبار بود که پس از مرگ کریم‌خان تلاش برای رسیدن به حکومت را آغاز کرد.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۲۵</span> آخرین فرمانروای زندیه که بود و توسط چه کسی به قتل رسید؟</div>
+        <div class="a">لطفعلی‌خان زند بود و توسط آغا محمدخان قاجار به قتل رسید.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۲۶</span> دلیل مجازات بی‌رحمانه مردم کرمان توسط آغا محمدخان قاجار چه بود؟</div>
+        <div class="a">به دلیل پناه دادن به لطفعلی‌خان زند.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۲۷</span> آغا محمدخان قاجار چگونه به حکومت رسید؟</div>
+        <div class="a">لطفعلی‌خان زند را شکست داد و او را به قتل رساند، سپس با لشکرکشی‌های پیاپی بر سراسر ایران مسلط شد و حکومت قاجار را بنیاد گذاشت.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۲۸</span> آغا محمدخان قاجار کدام شهر را به پایتختی انتخاب کرد؟</div>
+        <div class="a">
+          <span class="opt-line">
+            <span class="wrong-opt">شیراز</span>
+            <span class="wrong-opt">کرمان</span>
+            <span class="wrong-opt">اصفهان</span>
+          </span>
+          <span class="correct">✅ تهران</span>
+        </div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۲۹</span> مردم کدام شهر به لطفعلی‌خان زند پناه دادند؟</div>
+        <div class="a">
+          <span class="opt-line">
+            <span class="wrong-opt">تهران</span>
+            <span class="wrong-opt">شیراز</span>
+            <span class="wrong-opt">اصفهان</span>
+          </span>
+          <span class="correct">✅ کرمان</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- صفحه ۷۳ -->
+  <section>
+    <div class="sec-head">
+      <div class="icon">👑</div>
+      <div>
+        <h2>فتحعلی‌شاه و انقلاب صنعتی</h2>
+        <small>صفحه ۷۳ · سوال ۳۰ تا ۳۷</small>
+      </div>
+    </div>
+    <div class="sec-body">
+
+      <div class="qa">
+        <div class="q"><span class="num">۳۰</span> آغا محمدخان چگونه مردی بود؟</div>
+        <div class="a">مردی تندخو و بی‌رحم بود.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۳۱</span> آغا محمدخان توسط چه کسانی کشته شد؟</div>
+        <div class="a">به دست خدمتکارانش</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۳۲</span> پس از آغا محمدخان چه کسی به قدرت رسید؟</div>
+        <div class="a">برادرزاده‌اش فتحعلی‌شاه</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۳۳</span> دوره حکومت فتحعلی‌شاه هم‌زمان با آغاز نفوذ و دخالت گسترده کدام کشورها بود؟</div>
+        <div class="a">روسیه، انگلستان و فرانسه</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۳۴</span> چرا در فاصله سقوط صفویه تا روی کار آمدن قاجاریه، اوضاع کشورهای اروپایی تغییر کرده بود؟</div>
+        <div class="a">دلیل عمده این تغییر، انقلاب صنعتی بود که از انگلستان آغاز شد و در دیگر کشورهای اروپایی گسترش یافت.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۳۵</span> چه چیزی به شکل‌گیری انقلاب صنعتی در اروپا کمک کرد؟</div>
+        <div class="a">سرازیر شدن ثروت افسانه‌ای سرزمین‌های استعمارشده مانند هند و قاره آمریکا توسط اروپاییان و همچنین نظام گسترده برده‌داری آفریقاییان و تجارت پرسود آن.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۳۶</span> نتایج انقلاب صنعتی در اروپا چه بود؟</div>
+        <div class="a">نیروی ماشین و ابزارهای صنعتی جای نیروی انسان و ابزارهای دستی را در تولید گرفت. از این رو سرعت و میزان تولید افزایش یافت.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۳۷</span> چه عواملی باعث شد کشورهای اروپایی دست به استعمار کشورهای دیگر بزنند؟</div>
+        <div class="a">انقلاب صنعتی موجب افزایش قدرت اقتصادی، نظامی و سیاسی کشورهای اروپایی و در نتیجه طغیانگری آنها شد و توجهشان را به کشورهایی که نیروی کار انسانی، مواد اولیه یا بازار مصرف مناسبی داشتند جلب کرد. به این ترتیب بیشتر این کشورها فعالیت‌ها و رقابت‌های استعماری خود را افزایش دادند و نابرابری در سطح جهان بیشتر و بیشتر شد.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- صفحه ۷۴ -->
+  <section>
+    <div class="sec-head">
+      <div class="icon">📜</div>
+      <div>
+        <h2>جنگ‌های ایران و روسیه و عهدنامه‌ها</h2>
+        <small>صفحه ۷۴ · سوال ۳۸ تا ۵۰</small>
+      </div>
+    </div>
+    <div class="sec-body">
+
+      <div class="qa">
+        <div class="q"><span class="num">۳۸</span> در نتیجه فعالیت‌های چه کسی روسیه به کشوری قدرتمند و استعماری تبدیل شد؟</div>
+        <div class="a">پتر کبیر</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۳۹</span> یکی از اهداف استعماری دولت روسیه چه بود؟</div>
+        <div class="a">رسیدن به آب‌های خلیج فارس و اقیانوس هند</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۴۰</span> جنگ بین ایران و روسیه را در زمان فتحعلی‌شاه توضیح دهید.</div>
+        <div class="a">روسیه با ارتشی مجهز به سلاح‌های جدید و آشنا با فنون جنگی تازه به قلمرو ایران در قفقاز حمله کرد. سپاه ایران که از جنگاوران ایل‌های مختلف تشکیل شده بود با سلاح‌های ابتدایی مقابله کرد. سرانجام پس از ده سال جنگ نابرابر، روسیه پیروز شد و عهدنامه گلستان را به ایران تحمیل کرد.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۴۱</span> عهدنامه گلستان بین چه کشورهایی بسته شد و مفاد آن چه بود؟</div>
+        <div class="a">بین ایران و روسیه؛ به موجب آن ایالت‌های گرجستان و داغستان و شهرهای باکو و گنجه از حاکمیت ایران خارج شدند و تحت حاکمیت روسیه قرار گرفتند.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۴۲</span> پس از انعقاد عهدنامه گلستان مردم ایران چه کردند؟</div>
+        <div class="a">مردم که از عهدنامه گلستان ناخشنود بودند با فتوای علما برای آزاد کردن سرزمین‌های اشغالی بسیج شدند. سپاه ایران به سرعت مناطق اشغال‌شده را آزاد کرد. روسیه با تمام قوا وارد جنگ شد و با شکست دادن سپاه ایران، عهدنامه ترکمان‌چای را که ننگین‌تر از قرارداد گلستان بود تحمیل کرد.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۴۳</span> عهدنامه ترکمان‌چای بین کدام کشورها بسته شد؟</div>
+        <div class="a">ایران و روسیه</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۴۴</span> مفاد عهدنامه ترکمان‌چای چه بود؟</div>
+        <div class="a">سرزمین‌های ایرانی شمال رود ارس به تصرف روسیه درآمد و همچون معاهده گلستان، ایران از داشتن کشتی جنگی در دریای مازندران محروم گردید و مجبور به پرداخت غرامت شد.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۴۵</span> علل شکست ایران در معاهدات خسارت‌بار گلستان و ترکمان‌چای چه بود؟</div>
+        <div class="a">ضعف در فرماندهی و بخشی از لشکر، خیانت برخی از درباریان، انزوای برخی شخصیت‌های کارآمد مانند قائم‌مقام، فریب‌کاری روس‌ها و میانجیگری خائنانه انگلیس.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۴۶</span> در اوایل دوره قاجاریه، مهم‌ترین مستعمره انگلستان کدام بود؟</div>
+        <div class="a">
+          <span class="opt-line">
+            <span class="wrong-opt">عراق</span>
+            <span class="wrong-opt">ترکیه</span>
+            <span class="wrong-opt">افغانستان</span>
+          </span>
+          <span class="correct">✅ هندوستان</span>
+        </div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۴۷</span> هدف اصلی انگلستان از برقراری ارتباط با حکومت قاجار چه بود؟</div>
+        <div class="a">این بود که نگذارد کشورهای رقیب از طریق ایران به هندوستان دسترسی پیدا کنند.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۴۸</span> عهدنامه‌ای که زمان فتحعلی‌شاه بین ایران و انگلستان بسته شد چه تعهداتی داشت؟</div>
+        <div class="a">حکومت قاجار تعهد کرد به هیچ کشوری اجازه ندهد از خاک ایران به هندوستان لشکرکشی کند. در عوض انگلیسی‌ها متعهد شدند در صورت حمله کشورهای دیگر به ایران، به حکومت قاجار کمک‌های مالی و نظامی کنند.</div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۴۹</span> انگلستان در طول جنگ‌های روسیه با ایران، به تعهدات خود عمل نکرد.</div>
+        <div class="a"><span class="correct">✅ صحیح</span></div>
+      </div>
+
+      <div class="qa">
+        <div class="q"><span class="num">۵۰</span> انگلستان در زمان محمدشاه و ناصرالدین‌شاه چه اقداماتی انجام داد؟</div>
+        <div class="a">با لشکرکشی به خلیج فارس و حمله به جزایر و بنادر ایران، حکومت قاجار را مجبور کرد به جدایی افغانستان از ایران رضایت دهد. انگلیسی‌ها ناصرالدین‌شاه را نیز وادار کردند با جدایی قسمت شرقی سیستان و بلوچستان از ایران موافقت کند. علاوه بر این، تعدادی از جزایر ایرانی خلیج فارس را اشغال و به پایگاه نظامی خود تبدیل کردند.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div>📚 مطالعات اجتماعی نهم · صفحه ۷۰ تا ۷۴ · بر اساس متن همیار HAMYAR.IN</div>
+    <div class="maker">
+      <span>✦</span> سازنده: <span>ایلیا خداپناه</span> <span>✦</span>
+    </div>
+  </footer>
+
+</div>
+
+<button id="top" title="برو بالا">↑</button>
+
+<script>
+  const topBtn = document.getElementById('top');
+  window.addEventListener('scroll', () => {
+    topBtn.style.display = window.scrollY > 400 ? 'grid' : 'none';
+  });
+  topBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  /* ===== جستجوی زنده ===== */
+  const searchInput = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('clearBtn');
+  const searchStatus = document.getElementById('searchStatus');
+  const emptyState = document.getElementById('emptyState');
+  const sections = [...document.querySelectorAll('section')];
+  const qas = [...document.querySelectorAll('.qa')];
+
+  // ذخیره متن اصلی هر کارت برای بازگردانی هایلایت
+  qas.forEach(qa => {
+    qa.dataset.original = qa.innerHTML;
+  });
+
+  // نرمال‌سازی فارسی/عربی و حذف اعراب
+  function normalize(str){
+    return str
+      .replace(/[يى]/g,'ی')
+      .replace(/ك/g,'ک')
+      .replace(/[أإآ]/g,'ا')
+      .replace(/ة/g,'ه')
+      .replace(/[\u064B-\u0652\u0640]/g,'')
+      .replace(/\u200c/g,' ')
+      .toLowerCase()
+      .replace(/\s+/g,' ')
+      .trim();
+  }
+
+  function escapeHtml(str){
+    return str.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  }
+
+  function highlight(text, term){
+    if(!term) return text;
+    const normTerm = normalize(term);
+    if(!normTerm) return text;
+    // برای هایلایت ساده روی متن خام از regex استفاده می‌کنیم
+    try{
+      const re = new RegExp('(' + escapeHtml(term) + ')', 'gi');
+      return text.replace(re, '<mark>$1</mark>');
+    }catch(e){
+      return text;
+    }
+  }
+
+  function doSearch(){
+    const raw = searchInput.value;
+    const term = raw.trim();
+    const normTerm = normalize(term);
+
+    clearBtn.style.display = term ? 'grid' : 'none';
+
+    if(!normTerm){
+      // بازگردانی همه
+      qas.forEach(qa => {
+        qa.innerHTML = qa.dataset.original;
+        qa.classList.remove('hidden');
+      });
+      sections.forEach(s => s.classList.remove('hidden'));
+      emptyState.classList.remove('show');
+      searchStatus.innerHTML = '';
+      return;
+    }
+
+    let totalMatches = 0;
+    let visibleSections = 0;
+
+    sections.forEach(sec => {
+      let sectionHasMatch = false;
+
+      sec.querySelectorAll('.qa').forEach(qa => {
+        // متن خام کارت (بدون تگ) برای جستجو
+        const originalHtml = qa.dataset.original;
+        const temp = document.createElement('div');
+        temp.innerHTML = originalHtml;
+        const plainText = temp.textContent || temp.innerText || '';
+        const normText = normalize(plainText);
+
+        if(normText.includes(normTerm)){
+          qa.classList.remove('hidden');
+          sectionHasMatch = true;
+          totalMatches++;
+          // هایلایت
+          qa.innerHTML = originalHtml;
+          // هایلایت روی متن گره‌های متنی
+          highlightNode(qa, term);
+        } else {
+          qa.classList.add('hidden');
+          qa.innerHTML = originalHtml;
+        }
+      });
+
+      if(sectionHasMatch){
+        sec.classList.remove('hidden');
+        visibleSections++;
+      } else {
+        sec.classList.add('hidden');
+      }
+    });
+
+    if(totalMatches === 0){
+      emptyState.classList.add('show');
+      searchStatus.innerHTML = 'نتیجه‌ای پیدا نشد ❌';
+    } else {
+      emptyState.classList.remove('show');
+      searchStatus.innerHTML = '🔎 <b>' + totalMatches + '</b> سوال پیدا شد در <b>' + visibleSections + '</b> بخش';
+    }
+  }
+
+  // هایلایت امن روی گره‌های متنی (بدون خراب کردن HTML)
+  function highlightNode(root, term){
+    const normTerm = normalize(term);
+    if(!normTerm) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    let node;
+    while(node = walker.nextNode()){
+      if(node.nodeValue && node.nodeValue.trim()){
+        nodes.push(node);
+      }
+    }
+    nodes.forEach(textNode => {
+      const value = textNode.nodeValue;
+      const normValue = normalize(value);
+      if(!normValue.includes(normTerm)) return;
+
+      // پیدا کردن موقعیت‌ها روی نسخه نرمال‌شده ساده‌شده
+      // برای اطمینان، اگر طول‌ها یکی بود مستقیم ایندکس می‌گیریم
+      let idx = value.toLowerCase().indexOf(term.toLowerCase());
+      if(idx === -1){
+        // تلاش با نرمال‌سازی: روی کاراکترها
+        const lowerValue = value.toLowerCase();
+        const lowerTerm = term.toLowerCase();
+        // اگر فقط تفاوت ی/ک بود، از نسخه نرمال برای پیدا کردن استفاده می‌کنیم
+        // راه ساده: کاراکتر به کاراکتر نرمال و مپ ایندکس
+        let normStr = '';
+        const map = [];
+        for(let i=0;i<value.length;i++){
+          const n = normalize(value[i]);
+          for(let k=0;k<n.length;k++){
+            normStr += n[k];
+            map.push(i);
+          }
+        }
+        const pos = normStr.indexOf(normTerm);
+        if(pos === -1) return;
+        const startOrig = map[pos];
+        const endOrig = map[pos + normTerm.length - 1] + 1;
+        const before = value.slice(0, startOrig);
+        const match = value.slice(startOrig, endOrig);
+        const after = value.slice(endOrig);
+        const frag = document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(before));
+        const mark = document.createElement('mark');
+        mark.textContent = match;
+        frag.appendChild(mark);
+        frag.appendChild(document.createTextNode(after));
+        textNode.parentNode.replaceChild(frag, textNode);
+        return;
+      }
+
+      const before = value.slice(0, idx);
+      const match = value.slice(idx, idx + term.length);
+      const after = value.slice(idx + term.length);
+      const frag = document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(before));
+      const mark = document.createElement('mark');
+      mark.textContent = match;
+      frag.appendChild(mark);
+      frag.appendChild(document.createTextNode(after));
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+  }
+
+  let debounceTimer;
+  searchInput.addEventListener('input', () => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(doSearch, 180);
+  });
+
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    doSearch();
+    searchInput.focus();
+  });
+
+  // Esc برای پاک کردن
+  searchInput.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape'){
+      searchInput.value = '';
+      doSearch();
+    }
+  });
+</script>
+</body>
+</html>
